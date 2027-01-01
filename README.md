@@ -10,7 +10,26 @@ read. [What was tested](#good-to-know) is listed below.
 
 ## Before and after
 
+### One correction, saved for next time
+
+The same section of a robotics club page, before and after feedback that it was slow to understand and too
+blocky. That feedback became two rules, and both are in this skill.
+
+| Before the correction | After the correction |
+|---|---|
+| ![A flat diagram: a purple bar with three circles over a black block, and a slider](docs/correction-before.png) | ![A small robot seen from above, driving along a curved black line, with Push left, Push right and Stop buttons](docs/correction-after.png) |
+
+### With and without the skill
+
 The same request, model and tools, run once each. The only difference is this skill.
+
+**"Build me the admin dashboard screen for a college library."**
+
+| Without the skill | With the skill |
+|---|---|
+| ![A white dashboard with four equal number cards, a list and a blue bar chart](docs/library-before.png) | ![A dashboard with a solid green header saying 27 books are overdue, above a list of who to remind](docs/library-after.png) |
+
+With the skill, the screen opens with what the librarian needs to know, instead of four number cards of the same size.
 
 **"Build me a one-page website for Spoke Street, a bicycle repair shop."**
 
@@ -21,24 +40,7 @@ The same request, model and tools, run once each. The only difference is this sk
 With the skill, the page has one idea: choose a price, and the bicycle shows that repair. The colours are combination 340 from
 the book. It also kept to the facts it was given, while the other page made up a short description for each repair.
 
-**"Build me the admin dashboard screen for a college library."**
-
-| Without the skill | With the skill |
-|---|---|
-| ![A white dashboard with four equal number cards, a list and a blue bar chart](docs/library-before.png) | ![A dashboard with a solid green header saying 27 books are overdue, above a list of who to remind](docs/library-after.png) |
-
-With the skill, the screen opens with what the librarian needs to know, instead of four number cards of the same size.
-
 It takes longer: about 3 to 4 minutes instead of 1 to 1.5. The [examples folder](examples) has the full requests and all four pages, unedited.
-
-### One correction, saved for next time
-
-The same section of a robotics club page, before and after feedback that it was slow to understand and too
-blocky. That feedback became two rules, and both are in this skill.
-
-| Before the correction | After the correction |
-|---|---|
-| ![A flat diagram: a purple bar with three circles over a black block, and a slider](docs/correction-before.png) | ![A small robot seen from above, driving along a curved black line, with Push left, Push right and Stop buttons](docs/correction-after.png) |
 
 ## Install
 
