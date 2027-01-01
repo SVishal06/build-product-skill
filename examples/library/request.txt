@@ -1,0 +1,15 @@
+Build me the admin dashboard screen for a college library. Put it in index.html with plain HTML, CSS and JavaScript, no build step. Use the sample data below, kept in one place in the code.
+
+The librarian opens it every morning to see which books are overdue and who to remind.
+
+Today: 12 March. Books out 342, due today 18, overdue 27, new requests 6.
+Loans per day, last 7 days: 41, 38, 52, 47, 60, 22, 35.
+Overdue:
+- Operating System Concepts, A. Rao, 9 days late
+- Clean Code, M. Iyer, 6 days late
+- Digital Design, S. Khan, 4 days late
+- Linear Algebra, P. Das, 2 days late
+- The Pragmatic Programmer, J. Thomas, 1 day late
+
+You can check your work with: node shot.mjs index.html <width> <out.png>
+I am away, so please make the decisions yourself and finish it.

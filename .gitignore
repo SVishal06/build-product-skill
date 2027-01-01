@@ -1,0 +1,11 @@
+# Secrets and local files
+.env
+.env.*
+.DS_Store
+Thumbs.db
+*.log
+
+# Agent folders, if you try the skill inside this repo
+/.claude/
+/.agents/
+/skills-lock.json

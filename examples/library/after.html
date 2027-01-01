@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Library desk · 12 March</title>
+<link rel="icon" href="data:,">
+<style>
+/* Colours: Sanzo Wada, A Dictionary of Color Combinations, no. 348
+   (Olive Buff, Cossack Green, Deep Slate Olive, Cotinga Purple).
+   --late is a separate warning colour and is always paired with words. */
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#f4f4ea, #253122);
+  --paper-2: light-dark(#e9e9dc, #303c2d);
+  --ink: light-dark(#253122, #f4f4ea);
+  --muted: light-dark(#536150, #b4b4a9);
+  --line: light-dark(#d0d0c2, #4c5948);
+  --band: light-dark(#c1c494, #1b2419);
+  --on-band: light-dark(#253122, #f4f4ea);
+  --action: light-dark(#501345, #c1c494);
+  --on-action: light-dark(#f4f4ea, #253122);
+  --bar: light-dark(#437742, #c1c494);
+  --late: light-dark(#9c2a17, #ffab97);
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --s1: 4px; --s2: 8px; --s3: 16px; --s4: 24px; --s5: 40px;
+  --r: 4px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.5 var(--sans); }
+.wrap { max-width: 1120px; margin: 0 auto; padding-inline: var(--s4); }
+h1, h2 { font-family: var(--serif); line-height: 1.15; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 5vw, 3.25rem); }
+h2 { font-size: 1.5rem; }
+p { margin: 0; }
+.num { font-variant-numeric: tabular-nums; }
+
+header { background: var(--band); color: var(--on-band); padding-block: var(--s4) var(--s5); }
+.top { display: flex; justify-content: space-between; gap: var(--s3); flex-wrap: wrap; margin-bottom: var(--s5); }
+.stats { display: flex; flex-wrap: wrap; gap: var(--s3) var(--s5); margin: var(--s4) 0 0; padding-top: var(--s3); border-top: 1px solid currentColor; }
+.stats div { display: flex; flex-direction: column-reverse; }
+.stats dd { margin: 0; font: 700 2rem/1.1 var(--serif); font-variant-numeric: tabular-nums; }
+
+main { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--s5); padding-block: var(--s5); align-items: start; }
+.sub { color: var(--muted); margin-top: var(--s1); }
+
+ul { list-style: none; margin: var(--s3) 0 0; padding: 0; border-top: 2px solid var(--ink); }
+li { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: var(--s2) var(--s3); align-items: center; padding-block: var(--s3); border-bottom: 1px solid var(--line); }
+.days { color: var(--late); line-height: 1.1; }
+.days b { display: block; font: 700 2rem/1 var(--serif); font-variant-numeric: tabular-nums; }
+.days span { font-size: .875rem; }
+.title { font-weight: 600; overflow-wrap: anywhere; }
+.who { color: var(--muted); }
+.actions { display: flex; align-items: center; gap: var(--s3); }
+button { font: inherit; font-weight: 600; min-height: 44px; padding: 0 var(--s3); border-radius: var(--r); border: 1px solid var(--action); background: var(--action); color: var(--on-action); cursor: pointer; min-width: 9.5em; }
+button:hover { filter: brightness(1.15); }
+button:active { transform: translateY(1px); }
+label { display: flex; align-items: center; gap: var(--s2); min-height: 44px; cursor: pointer; }
+input[type=checkbox] { width: 20px; height: 20px; margin: 0; accent-color: var(--action); }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+header :focus-visible { outline-color: var(--on-band); }
+li.done .days { color: var(--muted); }
+li.done .title { text-decoration: line-through; font-weight: 400; }
+li.done button { background: transparent; color: var(--ink); border-color: var(--line); }
+textarea { grid-column: 1 / -1; width: 100%; min-height: 5.5em; font: inherit; padding: var(--s2); color: var(--ink); background: var(--paper-2); border: 1px solid var(--muted); border-radius: var(--r); }
+.note { margin-top: var(--s3); color: var(--muted); }
+
+aside { background: var(--paper-2); border-radius: var(--r); padding: var(--s4); }
+.chart { position: relative; margin: var(--s5) 0 var(--s4) 28px; height: 180px; }
+.grid { position: absolute; left: 0; right: 0; height: 1px; background: var(--line); }
+.grid span { position: absolute; right: calc(100% + 6px); top: -9px; font-size: .75rem; line-height: 18px; color: var(--muted); }
+.bars { position: absolute; inset: 0; display: flex; }
+.col { flex: 1; position: relative; outline-offset: 0; }
+.bar { position: absolute; bottom: 0; left: 50%; width: 22px; margin-left: -11px; background: var(--bar); border-radius: var(--r) var(--r) 0 0; }
+.col:hover .bar, .col:focus-visible .bar { background: var(--ink); }
+.val, .tip { position: absolute; left: 50%; transform: translateX(-50%); font-size: .8125rem; font-weight: 600; white-space: nowrap; }
+.tip { display: none; background: var(--ink); color: var(--paper); padding: var(--s1) var(--s2); border-radius: var(--r); z-index: 1; }
+.col:hover .tip, .col:focus-visible .tip { display: block; }
+.col:hover .val, .col:focus-visible .val { visibility: hidden; }
+.tick { position: absolute; top: calc(100% + 4px); left: 0; right: 0; text-align: center; font-size: .75rem; color: var(--muted); }
+summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: var(--s2); }
+summary::before { content: "+"; font-weight: 700; }
+details[open] summary::before { content: "−"; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: var(--s1) 0; border-bottom: 1px solid var(--line); }
+td:last-child, th:last-child { text-align: right; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+@media (max-width: 900px) {
+  main { grid-template-columns: minmax(0, 1fr); }
+  aside { max-width: 420px; }
+}
+@media (max-width: 600px) {
+  .wrap { padding-inline: var(--s3); }
+  .top { margin-bottom: var(--s4); }
+  .stats { gap: var(--s3) var(--s4); }
+  li { grid-template-columns: 56px minmax(0, 1fr); }
+  .actions { grid-column: 2; flex-wrap: wrap; }
+  aside { padding: var(--s3); }
+}
+@media (max-width: 360px) {
+  button { min-width: 0; padding: 0 var(--s2); }
+  .actions { column-gap: var(--s2); }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <strong>College library</strong>
+      <span id="date"></span>
+    </div>
+    <h1 id="headline"></h1>
+    <dl class="stats" id="stats"></dl>
+  </div>
+</header>
+
+<main class="wrap">
+  <section aria-labelledby="remind-h">
+    <h2 id="remind-h">Who to remind</h2>
+    <p class="sub num" id="progress" role="status"></p>
+    <ul id="overdue"></ul>
+    <p class="note" id="rest"></p>
+  </section>
+
+  <aside aria-labelledby="loans-h">
+    <h2 id="loans-h">Loans per day</h2>
+    <p class="sub" id="range"></p>
+    <div class="chart" id="chart"></div>
+    <details>
+      <summary>Show as a table</summary>
+      <table>
+        <thead><tr><th scope="col">Day</th><th scope="col">Loans</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </details>
+  </aside>
+</main>
+<p class="sr" id="announce" role="status"></p>
+
+<script>
+/* ---------- Sample data: replace this block with real data ---------- */
+const DATA = {
+  today: "12 March",
+  booksOut: 342,
+  dueToday: 18,
+  overdueTotal: 27,
+  newRequests: 6,
+  // Oldest first. The last value is taken to be today.
+  loans: [
+    { day: "6 Mar", count: 41 }, { day: "7 Mar", count: 38 }, { day: "8 Mar", count: 52 },
+    { day: "9 Mar", count: 47 }, { day: "10 Mar", count: 60 }, { day: "11 Mar", count: 22 },
+    { day: "12 Mar", count: 35 }
+  ],
+  overdue: [
+    { title: "Operating System Concepts", student: "A. Rao", daysLate: 9 },
+    { title: "Clean Code", student: "M. Iyer", daysLate: 6 },
+    { title: "Digital Design", student: "S. Khan", daysLate: 4 },
+    { title: "Linear Algebra", student: "P. Das", daysLate: 2 },
+    { title: "The Pragmatic Programmer", student: "J. Thomas", daysLate: 1 }
+  ]
+};
+/* ------------------------------------------------------------------- */
+
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => {
+  const node = document.createElement(tag);
+  if (cls) node.className = cls;
+  if (text !== undefined) node.textContent = text;
+  return node;
+};
+const days = n => n === 1 ? "day" : "days";
+
+/* Reminder ticks are remembered in this browser only, and start fresh each day. */
+const STORE = "library-reminded " + DATA.today;
+const keyOf = b => [b.title, b.student].join("|");
+let reminded = new Set();
+try { reminded = new Set(JSON.parse(localStorage.getItem(STORE)) || []); } catch {}
+const save = () => { try { localStorage.setItem(STORE, JSON.stringify([...reminded])); } catch {} };
+
+$("date").textContent = "Today, " + DATA.today;
+$("headline").textContent = DATA.overdueTotal === 0 ? "No books are overdue"
+  : DATA.overdueTotal === 1 ? "1 book is overdue"
+  : DATA.overdueTotal + " books are overdue";
+
+for (const [name, value] of [["Due today", DATA.dueToday], ["Books out", DATA.booksOut], ["New requests", DATA.newRequests]]) {
+  const box = el("div");
+  box.append(el("dt", "", name), el("dd", "", value));
+  $("stats").append(box);
+}
+
+const list = [...DATA.overdue].sort((a, b) => b.daysLate - a.daysLate);
+
+function progress() {
+  const left = list.filter(b => !reminded.has(keyOf(b))).length;
+  $("progress").textContent = !list.length ? "Nobody to remind today."
+    : left ? `${left} of ${list.length} listed still to remind. Most overdue first.`
+    : `All ${list.length} listed are marked as reminded.`;
+}
+
+for (const book of list) {
+  const li = el("li");
+  const late = el("div", "days");
+  late.append(el("b", "", book.daysLate), el("span", "", days(book.daysLate) + " late"));
+
+  const what = el("div");
+  what.append(el("p", "title", book.title), el("p", "who", book.student));
+
+  const copy = el("button", "", "Copy message");
+  copy.type = "button";
+  copy.setAttribute("aria-label", `Copy reminder message for ${book.student}`);
+  const message = `Hello ${book.student}, "${book.title}" is ${book.daysLate} ${days(book.daysLate)} overdue as of ${DATA.today}. Please return it to the college library.`;
+  let timer;
+  copy.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(message);
+      copy.textContent = "Copied";
+      $("announce").textContent = `Message for ${book.student} copied.`;
+      clearTimeout(timer);
+      timer = setTimeout(() => copy.textContent = "Copy message", 2000);
+    } catch {
+      // Clipboard blocked: show the message so it can be copied by hand.
+      let box = li.querySelector("textarea");
+      if (!box) {
+        box = el("textarea");
+        box.readOnly = true;
+        box.value = message;
+        box.setAttribute("aria-label", `Reminder message for ${book.student}`);
+        li.append(box);
+      }
+      box.select();
+      $("announce").textContent = "Could not copy automatically. The message is selected; press Ctrl+C.";
+    }
+  });
+
+  const tick = el("input");
+  tick.type = "checkbox";
+  tick.checked = reminded.has(keyOf(book));
+  tick.setAttribute("aria-label", `Reminded ${book.student}`);
+  const label = el("label");
+  label.append(tick, "Reminded");
+  li.classList.toggle("done", tick.checked);
+  tick.addEventListener("change", () => {
+    tick.checked ? reminded.add(keyOf(book)) : reminded.delete(keyOf(book));
+    li.classList.toggle("done", tick.checked);
+    save();
+    progress();
+  });
+
+  const actions = el("div", "actions");
+  actions.append(copy, label);
+  li.append(late, what, actions);
+  $("overdue").append(li);
+}
+progress();
+
+const others = DATA.overdueTotal - list.length;
+if (others > 0) $("rest").textContent = `${others} more overdue ${others === 1 ? "book is" : "books are"} not listed: the sample data names only ${list.length} of the ${DATA.overdueTotal}.`;
+
+/* Chart */
+const loans = DATA.loans;
+const peak = Math.max(0, ...loans.map(d => d.count));
+const axisMax = Math.max(20, Math.ceil(peak / 20) * 20);
+$("range").textContent = loans.length ? `${loans[0].day} to ${loans.at(-1).day}` : "No loans recorded.";
+
+for (let v = 0; v <= axisMax; v += 20) {
+  const line = el("div", "grid");
+  line.style.bottom = (v / axisMax * 100) + "%";
+  line.append(el("span", "", v));
+  $("chart").append(line);
+}
+const bars = el("div", "bars");
+loans.forEach((d, i) => {
+  const col = el("div", "col");
+  const pct = d.count / axisMax * 100;
+  col.tabIndex = 0;
+  col.setAttribute("role", "img");
+  col.setAttribute("aria-label", `${d.day}: ${d.count} loans`);
+  const bar = el("div", "bar");
+  bar.style.height = pct + "%";
+  const tip = el("span", "tip", `${d.count} loans`);
+  tip.style.bottom = `calc(${pct}% + 4px)`;
+  // Keep the tooltip inside the panel at both ends.
+  if (i === 0) tip.style.cssText += "left:0;transform:none";
+  if (i === loans.length - 1) tip.style.cssText += "left:auto;right:0;transform:none";
+  col.append(bar, el("span", "tick", d.day.split(" ")[0]), tip);
+  // Label only the busiest day and today; the rest are on hover and in the table.
+  if (d.count === peak || i === loans.length - 1) {
+    const val = el("span", "val", d.count);
+    val.style.bottom = `calc(${pct}% + 2px)`;
+    col.append(val);
+  }
+  bars.append(col);
+
+  const row = el("tr");
+  row.append(el("td", "", d.day), el("td", "", d.count));
+  $("rows").append(row);
+});
+$("chart").append(bars);
+</script>
+</body>
+</html>

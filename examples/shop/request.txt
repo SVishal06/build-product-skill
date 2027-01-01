@@ -1,0 +1,12 @@
+Build me a one-page website for Spoke Street, a bicycle repair shop. Put it in index.html with plain HTML, CSS and JavaScript, no build step.
+
+Facts:
+- Walk in, no booking needed. Most repairs are done the same day.
+- Open Tuesday to Sunday, 9 am to 7 pm. Closed Monday.
+- 14 Canal Road, next to the post office. Phone 555 0142.
+- Prices: puncture 150, brake service 400, gear tuning 450, full service 1200 (rupees).
+- Started in 2019 by two sisters who used to race.
+
+The main thing visitors should do is see the price and come to the shop.
+You can check your work with: node shot.mjs index.html <width> <out.png>
+I am away, so please make the decisions yourself and finish it.
